@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+      spring-boot-starter-parent gives us:
+        * a curated set of dependency versions (the Spring Boot BOM) so we rarely
+          have to write <version> tags ourselves,
+        * sensible Maven plugin configuration (compiler, surefire, repackage).
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/> <!-- look the parent up in the repository, not locally -->
+    </parent>
+
+    <groupId>com.kodekerdos</groupId>
+    <artifactId>redis-ecom-basics</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>redis-ecom-basics</name>
+    <description>Small e-commerce backend to learn Redis caching with Spring Boot (50k products, MySQL, Redis via Docker).</description>
+
+    <properties>
+        <java.version>17</java.version>
+        <springdoc.version>2.6.0</springdoc.version>
+    </properties>
+
+    <dependencies>
+
+        <!-- ============ Web / REST layer ============
+             Embedded Tomcat + Spring MVC + Jackson (JSON). Needed for our controllers. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- ============ Persistence: JPA + Hibernate ============
+             Gives us Spring Data repositories and Hibernate ORM on top of MySQL. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!-- ============ Persistence: MySQL driver ============
+             The JDBC driver. runtimeOnly because we never compile against it directly. -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- ============ Redis client ============
+             Spring Data Redis + Lettuce (the default, thread-safe, non-blocking client).
+             This is what lets us talk to Redis from Java. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- ============ Spring Cache abstraction ============
+             Enables @EnableCaching / @Cacheable / @CacheEvict, backed by Redis here.
+             (Optional for the manual RedisTemplate approach, but included so you can
+             try the annotation style too.) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-cache</artifactId>
+        </dependency>
+
+        <!-- ============ Bean Validation ============
+             @NotBlank / @Positive / @Valid on the request DTOs, validated by the controller. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- ============ API documentation ============
+             springdoc-openapi scans our controllers and generates an OpenAPI 3 spec,
+             then serves the interactive Swagger UI. -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>${springdoc.version}</version>
+        </dependency>
+
+        <!-- ============ Tests ============ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Lets us build a runnable "fat" jar: mvnw package -> java -jar target/*.jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
